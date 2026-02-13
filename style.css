@@ -1,0 +1,905 @@
+:root {
+  --bg: #07090f;
+  --wine-bright: #e74468;
+  --blue-bright: #5a4a7a;
+  --text: #f4f6ff;
+  --muted: #c7cde1;
+  --glass: rgba(12, 18, 32, 0.5);
+  --border: rgba(255, 255, 255, 0.2);
+  --radius: 24px;
+
+  /* FUNDOS POR SEÇÃO */
+  --inicio-bg-image: url("fundo1.png");
+  --sobre-bg-image: url("fundo2.png");
+  --portfolio-bg-image: url("fundo3.png");
+
+  /* ===========================
+     CHOCOLATE THEME (NOVO)
+     =========================== */
+  --choco-0: #050307; /* quase preto */
+  --choco-1: #0b0608; /* base */
+  --choco-2: #12090b; /* camada 1 */
+  --choco-3: #1a0d0f; /* camada 2 */
+
+  --copper: #d28a6b;   /* glow/borda quente */
+  --copper-2: #a85b44; /* cobre fechado */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  color: var(--text);
+
+  /* ✅ remove o "vinho" e puxa pro chocolate */
+  background:
+    radial-gradient(circle at 12% 18%, rgba(60, 32, 22, 0.35), transparent 38%),
+    radial-gradient(circle at 90% 8%, rgba(30, 18, 14, 0.45), transparent 46%),
+    linear-gradient(180deg, var(--choco-0), var(--choco-1) 60%, #040308);
+
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrapper {
+  width: min(1120px, 92vw);
+  margin-inline: auto;
+}
+
+.about.wrapper,
+.portfolio.wrapper {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(4vw, calc((100vw - 1120px) / 2));
+}
+
+.section-height {
+  min-height: 100vh;
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+#sobre.section-height {
+  padding-bottom: clamp(2.6rem, 6vw, 4.5rem);
+  margin-bottom: 0;
+}
+
+/* ✅ glass mais chocolate + cobre */
+.glass {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 10, 10, 0.62),
+    rgba(10, 8, 10, 0.62)
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(210, 138, 107, 0.35);
+  box-shadow:
+    0 0 1.1rem rgba(210, 138, 107, 0.18),
+    inset 0 0 0.65rem rgba(120, 70, 55, 0.16);
+}
+
+/* ✅ glow mais corporativo (menos rosa/vermelho) */
+.glow-text {
+  text-shadow:
+    0 0 0.35rem rgba(244, 246, 255, 0.30),
+    0 0 1.2rem rgba(90, 74, 122, 0.20),
+    0 0 1.8rem rgba(210, 138, 107, 0.18);
+}
+
+.glow-text-soft {
+  text-shadow:
+    0 0 0.25rem rgba(255, 255, 255, 0.26),
+    0 0 0.9rem rgba(210, 138, 107, 0.22);
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+
+  /* ✅ mais chocolate, menos vinho */
+  background: radial-gradient(circle at 50% 30%, rgba(26, 14, 10, 0.95), #060409 72%);
+
+  z-index: 999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-mark {
+  width: clamp(86px, 11vw, 160px);
+}
+
+.loader-mark path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 2.2s ease forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.site-header {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1000px, 92vw);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+}
+
+.menu {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.menu a {
+  color: #d9e1fa;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.06rem;
+  padding: 0.62rem 1.2rem;
+  border-radius: 999px;
+  transition: 0.25s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: #fff;
+
+  /* ✅ hover mais cobre/chocolate */
+  background: linear-gradient(
+    120deg,
+    rgba(210, 138, 107, 0.28),
+    rgba(90, 74, 122, 0.22)
+  );
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 560px);
+  align-items: end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  isolation: isolate;
+  padding-inline: min(4vw, 2.5rem);
+  padding-top: clamp(6rem, 10vh, 7.6rem);
+  padding-bottom: 0;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+
+/* ✅ remove overlay vermelho e traz chocolate */
+.hero-bg-1 {
+  background:
+    linear-gradient(130deg, rgba(26, 14, 10, 0.62), rgba(8, 6, 8, 0.55)),
+    var(--inicio-bg-image) center/cover no-repeat;
+}
+
+/* ✅ highlights em cobre bem suave (sem vermelho) */
+.hero-bg-2 {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(210, 138, 107, 0.10), transparent 58%),
+    radial-gradient(circle at 82% 24%, rgba(120, 84, 66, 0.10), transparent 48%);
+  z-index: -2;
+}
+
+.bg-animate {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.bg-animate.show {
+  opacity: 1;
+}
+
+.reveal-bg::before {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.reveal-bg.show::before {
+  opacity: var(--layer-opacity, 1);
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='white' stroke-width='0.5' opacity='0.55'%3E%3Cpath d='M0 95h180M95 0v180'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-content {
+  width: min(640px, 100%);
+  padding-top: 0;
+  padding-bottom: 0;
+  justify-self: start;
+  align-self: center;
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+
+  /* ✅ menos rosa */
+  color: rgba(255, 226, 219, 0.92);
+}
+
+.hero-title {
+  margin: 0.35rem 0 0.65rem;
+  line-height: 1.05;
+  font-size: clamp(2.6rem, 5.1vw, 4.25rem);
+  max-width: 11ch;
+}
+
+.typed-line {
+  margin: 0;
+  min-height: 2.45rem;
+  font-size: clamp(1.1rem, 1.9vw, 1.55rem);
+  font-weight: 700;
+
+  /* ✅ cobre suave */
+  color: rgba(210, 138, 107, 0.92);
+}
+
+.caret {
+  animation: blink 0.85s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero-photo-wrap {
+  justify-self: end;
+  align-self: end;
+  width: min(36vw, 500px);
+  min-width: 320px;
+  height: min(88vh, 840px);
+  position: relative;
+  overflow: visible;
+  padding: 0.7rem 0.7rem 0;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.hero-photo-wrap::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ✅ borda/glow cobre (remove vermelho forte) */
+.hero-photo-wrap::before {
+  inset: 0;
+  border: 1.6px solid rgba(210, 138, 107, 0.50);
+  border-radius: 16px;
+  box-shadow:
+    0 0 1rem rgba(210, 138, 107, 0.22),
+    inset 0 0 0.9rem rgba(120, 70, 55, 0.16);
+}
+
+.about,
+.portfolio {
+  position: relative;
+  isolation: isolate;
+}
+
+.about::before,
+.portfolio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ✅ overlays chocolate (para não “vermelhar” os fundos) */
+.about::before {
+  background:
+    linear-gradient(180deg, rgba(24, 14, 10, 0.55), rgba(10, 8, 10, 0.62)),
+    var(--sobre-bg-image) center/cover no-repeat;
+  --layer-opacity: 0.88;
+  opacity: var(--layer-opacity);
+}
+
+.portfolio::before {
+  background:
+    linear-gradient(180deg, rgba(18, 10, 10, 0.62), rgba(8, 6, 8, 0.72)),
+    var(--portfolio-bg-image) center/cover no-repeat;
+  --layer-opacity: 0.86;
+  opacity: var(--layer-opacity);
+}
+
+/* ✅ glow da Marcela menos vermelho, mais cobre */
+.marcela-glow {
+  filter: brightness(0.98) saturate(1.02)
+    drop-shadow(0 0 0.55rem rgba(210, 138, 107, 0.45))
+    drop-shadow(0 0 1.2rem rgba(168, 91, 68, 0.32))
+    drop-shadow(0 0 2rem rgba(60, 32, 22, 0.28));
+}
+
+/* ===========================
+   SOBRE MIM (ALINHAMENTO X)
+   =========================== */
+
+.about {
+  position: relative;
+  background-color: transparent;
+  display: grid;
+  grid-template-columns: minmax(210px, 320px) minmax(0, 1fr) minmax(210px, 320px);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: center;        /* ✅ centraliza as 3 colunas no eixo vertical */
+  overflow: hidden;
+}
+
+.about-media {
+  width: 100%;
+  height: min(76vh, 640px);
+  display: grid;
+  align-items: center;        /* ✅ garante mesmo alinhamento interno */
+  align-self: center;         /* ✅ evita ficar mais baixo/alto */
+  overflow: visible;
+  padding: 0.8rem 0.75rem 0;
+}
+
+.about-media.left {
+  justify-items: start;
+}
+
+.about-media.right {
+  justify-items: end;
+}
+
+.about-card {
+  position: relative;
+  width: min(320px, 100%);
+  border-radius: 16px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  align-self: center;         /* ✅ trava o card no mesmo eixo */
+}
+
+.about-card::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ✅ borda mais cobre */
+.about-card::before {
+  inset: 0;
+  border: 1.5px solid rgba(210, 138, 107, 0.44);
+  border-radius: 16px;
+  box-shadow: 0 0 0.85rem rgba(210, 138, 107, 0.18);
+}
+
+.about-card img {
+  width: 100%;
+  height: min(74vh, 620px);
+  min-height: 350px;
+  object-fit: contain;
+  object-position: bottom center;
+  margin-top: 0;              /* ✅ remove variação */
+}
+
+/* ✅ deixa o texto central também alinhado */
+.about-copy {
+  border-radius: var(--radius);
+  padding: clamp(1.3rem, 2.8vw, 2.2rem);
+  text-align: center;
+  align-self: center;         /* ✅ simetria com as imagens */
+}
+
+.about-copy h2,
+.portfolio h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.2rem, 4.8vw, 3.2rem);
+}
+
+.about-copy p {
+  margin: 0 auto 1rem;
+  color: var(--muted);
+  line-height: 1.72;
+  font-size: 1.06rem;
+  max-width: 62ch;
+}
+
+.know-me {
+  margin-top: -2px;
+  padding: 0.35rem 0 1.6rem;
+  overflow: hidden;
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  width: max-content;
+  display: flex;
+  gap: 3rem;
+  animation: marqueeLeft 17s linear infinite;
+}
+
+.marquee-track span {
+  font-size: clamp(2rem, 8vw, 5.3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+
+  /* ✅ menos vinho */
+  color: rgba(242, 236, 236, 0.18);
+  text-shadow: 0 0 1.2rem rgba(210, 138, 107, 0.18);
+
+  user-select: none;
+  white-space: nowrap;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.portfolio {
+  display: grid;
+  gap: 1.35rem;
+  padding-top: 2.2rem;
+}
+
+.portfolio-instagram {
+  margin: 0.4rem auto 0;
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  color: rgba(255, 226, 219, 0.5);
+  opacity: 0.65;
+}
+
+.portfolio-instagram svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.portfolio-instagram:hover {
+  opacity: 1;
+  color: rgba(255, 239, 234, 0.9);
+}
+
+.section-head {
+  text-align: center;
+}
+
+.carousel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.nav {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav:hover {
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.track-window {
+  overflow: hidden;
+}
+
+.track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  transition: transform 0.45s ease;
+}
+
+/* ✅ card chocolate (remove vermelho) */
+.project-card {
+  flex: 0 0 calc((100% - 3rem) / 4);
+  border-radius: var(--radius);
+  overflow: hidden;
+
+  border: 1px solid rgba(210, 138, 107, 0.32);
+  background: linear-gradient(165deg, rgba(18, 10, 10, 0.78), rgba(8, 6, 8, 0.78));
+
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  object-position: center;
+  background: rgba(10, 8, 10, 0.88);
+}
+
+.project-card h3,
+.project-card p {
+  margin: 0;
+  padding-inline: 1rem;
+}
+
+.project-card h3 {
+  padding-top: 0.92rem;
+  color: #fbf4ff;
+}
+
+.project-card p {
+  color: var(--muted);
+  padding-block: 0.7rem 0.6rem;
+  min-height: 4.2rem;
+}
+
+/* ✅ botão com cobre suave */
+.project-go {
+  width: 36px;
+  height: 36px;
+  margin: 0.5rem auto 0.95rem;
+  margin-top: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  text-decoration: none;
+
+  color: rgba(255, 226, 219, 0.92);
+  border: 1px solid rgba(210, 138, 107, 0.50);
+  background: rgba(18, 10, 10, 0.78);
+  box-shadow: 0 0 0.8rem rgba(210, 138, 107, 0.16);
+
+  font-weight: 700;
+  line-height: 1;
+
+  /* ✅ trava fonte pra nunca cair em emoji */
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ✅ ÍCONE DA SETA (CSS, não vira emoji no iPhone) */
+.project-go .icon {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  position: relative;
+  transform: translateY(-0.5px);
+}
+
+/* haste diagonal */
+.project-go .icon::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 11px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  border-radius: 2px;
+  opacity: 0.95;
+}
+
+/* cabeça em "L" */
+.project-go .icon::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  border-radius: 2px;
+  opacity: 0.95;
+}
+
+.project-go:hover {
+  background: rgba(30, 18, 14, 0.88);
+  color: #fff;
+}
+
+.project-go:hover .icon {
+  transform: translateY(-1.5px);
+}
+
+.project-go:focus-visible {
+  outline: 2px solid rgba(255, 226, 219, 0.92);
+  outline-offset: 2px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.99);
+  transition: 0.75s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  transition-delay: calc(var(--i) * 28ms);
+}
+
+.reveal.show .char {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    text-align: left;
+  }
+
+  .hero-photo-wrap {
+    justify-self: center;
+    align-self: end;
+    width: min(430px, 82vw);
+    min-width: 0;
+    height: min(68vh, 620px);
+    margin-top: 0.6rem;
+  }
+
+  .hero-content {
+    width: min(700px, 100%);
+    padding-bottom: 0.4rem;
+    align-self: center;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+
+  .about-media {
+    height: auto;
+    justify-items: center;
+    align-items: end;
+  }
+
+  .about-card {
+    width: min(420px, 88vw);
+    align-self: end;
+  }
+
+  .about-card img {
+    height: min(64vh, 500px);
+    min-height: 280px;
+  }
+
+  .carousel {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.45rem;
+  }
+
+  .track-window {
+    min-width: 0;
+  }
+
+  .nav {
+    align-self: center;
+  }
+
+  .nav.prev {
+    justify-self: start;
+  }
+
+  .nav.next {
+    justify-self: end;
+  }
+
+  .project-card {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (max-width: 780px) {
+  .about-copy p {
+    max-width: 52ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-photo-wrap {
+    height: min(58vh, 500px);
+  }
+
+  .site-header {
+    top: 0.55rem;
+    border-radius: 16px;
+    width: 95vw;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menu a {
+    font-size: 0.96rem;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .project-card {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-photo-wrap::before {
+    border-width: 1.35px;
+  }
+
+  .wrapper,
+  .about.wrapper,
+  .portfolio.wrapper {
+    width: 94vw;
+    padding-inline: 0;
+    margin-inline: auto;
+  }
+
+  .section-height {
+    padding-block: 4.6rem 3.6rem;
+  }
+
+  .hero {
+    padding-inline: 4vw;
+    gap: 0.5rem;
+  }
+
+  .hero-photo-wrap {
+    width: min(92vw, 360px);
+    height: min(56vh, 430px);
+  }
+
+  .about-media {
+    height: auto;
+  }
+
+  .about-card {
+    width: min(90vw, 360px);
+  }
+
+  .about-card img {
+    height: min(54vh, 430px);
+    min-height: 240px;
+  }
+
+  .project-card img {
+    height: 165px;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+/* =========================
+   HERO PHOTO (FIX MOBILE)
+   ========================= */
+
+.hero-photo-wrap {
+  overflow: hidden;               /* impede “vazar” fora do frame */
+  border-radius: 16px;            /* mantém o frame bonito */
+}
+
+.hero-photo-wrap::before {
+  border-radius: 16px;            /* garante borda igual */
+}
+
+/* o wrapper que recebe parallax */
+.hero-parallax {
+  width: 100%;
+  height: 100%;
+}
+
+/* ajuste da imagem (evita descer demais no mobile) */
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* ✅ MOBILE: reduz altura do frame e centraliza melhor */
+@media (max-width: 640px) {
+  .hero-photo-wrap {
+    height: min(54vh, 460px);     /* antes estava alto demais */
+    padding: 0.7rem;              /* remove “só em cima” */
+  }
+
+  .hero-photo {
+    object-position: center center; /* evita cortar/escapar */
+  }
+
+  .hero-photo-wrap::before {
+    inset: 0.7rem;                /* acompanha o padding */
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-photo-wrap {
+    height: min(50vh, 420px);
+    padding: 0.6rem;
+  }
+
+  .hero-photo-wrap::before {
+    inset: 0.6rem;
+  }
+}

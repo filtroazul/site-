@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcela Correa | Portfólio</title>
+  <meta name="description" content="Portfólio criativo de Marcela Correa com animações, parallax e carrossel interativo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <svg class="loader-mark" viewBox="0 0 180 180" role="img" aria-label="Monograma M">
+      <defs>
+        <linearGradient id="mGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#5e0d1e" />
+          <stop offset="100%" stop-color="#ff4b70" />
+        </linearGradient>
+      </defs>
+      <path d="M26 145 V35 h26 l38 59 38-59 h26 v110 h-26V79l-38 56h-1L52 79v66z" fill="none" stroke="url(#mGradient)"
+        stroke-width="9" stroke-linejoin="round" stroke-linecap="round" pathLength="100" />
+    </svg>
+  </div>
+
+  <header class="site-header glass">
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre mim</a>
+      <a href="#portfolio">Portfólio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section-height reveal-bg">
+      <div class="hero-bg hero-bg-1 parallax bg-animate" data-speed="0.08"></div>
+      <div class="hero-bg hero-bg-2 parallax bg-animate" data-speed="0.12"></div>
+      <div class="hero-noise"></div>
+
+      <div class="hero-content wrapper reveal">
+        <p class="kicker glow-text">OLÁ! EU SOU</p>
+        <h1 class="hero-title split glow-text">Marcela Correa</h1>
+        <p class="typed-line glow-text-soft">
+          <span id="typed-text"></span><span class="caret" aria-hidden="true">|</span>
+        </p>
+      </div>
+
+      <div class="hero-photo-wrap reveal" aria-hidden="true">
+        <!-- ✅ parallax agora move o conjunto -->
+        <div class="hero-parallax parallax" data-speed="0.05">
+          <img src="marcela1.png" alt="Foto de Marcela Correa" class="hero-photo marcela-glow" />
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="about wrapper section-height reveal-bg">
+      <div class="about-media left reveal" aria-hidden="true">
+        <div class="about-card parallax" data-speed="0.03">
+          <img src="marcela2.png" alt="" class="marcela-glow" />
+        </div>
+      </div>
+
+      <article class="about-copy reveal glass">
+        <h2 class="split glow-text">Sobre mim</h2>
+        <p>
+          Olá, eu sou Marcela Correa! Publicitária em formação pela FAESA (atualmente me formo agora no segundo semestre de 2026) e atuo como estrategista de texto e marketing. Apaixonada por transformar ideias em narrativas que conectam, fui premiada na categoria spot em grupo na Expocom Sudeste, e sigo desenvolvendo projetos que misturam criatividade, propósito e comunicação eficaz. Tenho sede pelo aprendizado. Nós nunca sabemos o suficiente, pois a busca nunca acaba enquanto estamos vivos.
+        </p>
+        <p>
+          Minha trajetória inclui reconhecimentos como <strong>Premiada na Expocom Sudeste</strong> e
+          <strong>Premiada na Ecosmostra</strong>, além de atuação como <strong>Estrategista de Texto</strong>
+          em projetos autorais e comerciais.
+        </p>
+      </article>
+
+      <div class="about-media right reveal" aria-hidden="true">
+        <div class="about-card parallax" data-speed="0.07">
+          <img src="marcela3.png" alt="" class="marcela-glow" />
+        </div>
+      </div>
+    </section>
+
+    <section class="know-me" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>VENHA ME CONHECER</span>
+          <span>VENHA ME CONHECER</span>
+          <span>VENHA ME CONHECER</span>
+          <span>VENHA ME CONHECER</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio wrapper section-height reveal-bg">
+      <div class="section-head reveal">
+        <p class="kicker">Destaques</p>
+        <h2 class="split glow-text">Portfólio</h2>
+      </div>
+
+      <div class="carousel reveal" aria-label="Carrossel de projetos">
+        <button class="nav prev" aria-label="Projeto anterior">&#10094;</button>
+        <div class="track-window">
+          <ul class="track" id="project-track">
+            <li class="project-card">
+              <img src="projeto1.png" alt="Projeto 1" />
+              <h3>Spot Luz Para o Amanhã</h3>
+              <p>Trabalho feito em equipe vitorioso na categoria SPOT na Expocom, em Campinas São Paulo, cuja parte da estratégia, texto e design me responsabilizei por fazer.</p>
+              <a class="project-go" href="https://drive.google.com/file/d/1_mi2ng3UU7NFHtdmGv3Z4aab4_qEHDxa/view" target="_blank" rel="noopener" aria-label="Abrir projeto 1">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+
+            <li class="project-card">
+              <img src="projeto2.png" alt="Projeto 2" />
+              <h3>ILUS</h3>
+              <p>"ILUS" é um videoclipe sensível e poético que retrata o autismo a partir do olhar de uma mulher. O projeto foi idealizado, dirigido e liderado por mim, com foco em representatividade, empatia e inclusão e é um trabalho amplamente elogiado pelo seu destaque acadêmico, passível a competir na nacional da Expocom.</p>
+              <a class="project-go" href="https://drive.google.com/file/d/1q5VkuhZ-krIVeMFUmBpP9Tg4rLE_B0Wt/view" target="_blank" rel="noopener" aria-label="Abrir projeto 2">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+
+            <li class="project-card">
+              <img src="projeto3.png" alt="Projeto 3" />
+              <h3>Memórias em Porta-Retrato</h3>
+              <p>Este projeto teve como foco transformar lembranças familiares em objetos físicos carregados de afeto e significado. Através de imagens marcantes, textos emocionais e elementos visuais personalizados, criamos peças que celebram a história de cada família.</p>
+              <a class="project-go" href="https://drive.google.com/file/d/1_epyVe7FlTs4vQ6IkdsBbG5Bl9jaJggv/view" target="_blank" rel="noopener" aria-label="Abrir projeto 3">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+
+            <li class="project-card">
+              <img src="projeto4.png" alt="Projeto 4" />
+              <h3>Textos Estratégicos</h3>
+              <p>Neste projeto, o foco é a construção de textos estratégicos para produtos, especialmente alimentos, pensados para brilhar nas mídias sociais. Utilizando simbologias visuais, trocadilhos e metáforas, os textos despertam desejo e reforçam a identidade da marca.</p>
+              <a class="project-go" href="https://drive.google.com/file/d/1Fo2keRHh3ZHKKLgPMLJnNMBAC3FB1nME/view" target="_blank" rel="noopener" aria-label="Abrir projeto 4">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+
+            <li class="project-card">
+              <img src="projeto5.png" alt="Projeto 5" />
+              <h3>Editorial de Moda</h3>
+              <p>Desenvolvimento de um plano estratégico para a produção de um editorial de moda, com foco na definição do conceito visual e no planejamento da iluminação para destacar as peças e criar atmosferas coerentes com a proposta estética vintage.</p>
+              <a class="project-go" href="https://drive.google.com/file/d/10dfK5clt_kkDZdD0yGHhfvNH0zsirkA1/view" target="_blank" rel="noopener" aria-label="Abrir projeto 5">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+
+            <li class="project-card">
+              <img src="projeto6.png" alt="Projeto 6" />
+              <h3>Fotografia Ecosmostra</h3>
+              <p>Projeto premiado na categoria fotografia na Ecosmostra. Trata-se de um trabalho fotográfico explorando composição, estética e narrativa visual de elementos que unem a narrativa proposta, conectando ao contexto de dualidade entre dois estados do indivíduo com base na ideia virtual moderna.</p>
+              <a class="project-go" href="https://drive.google.com/file/d/1HtZFrKf20fEXln0xC74ZxcMg5X1Pqxer/view?usp=sharing" target="_blank" rel="noopener" aria-label="Abrir projeto 6">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+
+            <li class="project-card">
+              <img src="projeto7.png" alt="Projeto 7" />
+              <h3>Trabalho Curtametragem</h3>
+              <p>Projeto audiovisual em formato de curta-metragem com foco narrativo e sensível, voltado para a contrariedade. Ele reflete sobre os impactos da tecnologia na sociedade e nos processos de comunicação, explorando a dualidade entre o prazer e o sofrimento gerados pela vida digital.</p>
+              <a class="project-go" href="https://www.canva.com/design/DAG1IR8COkE/aZGvHlgoqkE1IcpDA19j3g/view?utlId=he340077072" target="_blank" rel="noopener" aria-label="Abrir projeto 7">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+
+            <li class="project-card">
+              <img src="projeto8.png" alt="Projeto 8" />
+              <h3>Trabalho PI – C2</h3>
+              <p>A estética da campanha combina escuridão, nostalgia e teatralidade para representar o vazio emocional causado pela hiperconexão digital. Os ambientes densos e com luz baixa simbolizam uma vida em segundo plano, enquanto o figurino e maquiagem resgatam referências vintage e teatrais.</p>
+              <a class="project-go" href="https://www.canva.com/design/DAGwz0wPrBs/DAGDu0NZCcyZecUTf1dqjw/view?utlId=h37ab08726d" target="_blank" rel="noopener" aria-label="Abrir projeto 8">
+                <span class="icon" aria-hidden="true"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <button class="nav next" aria-label="Próximo projeto">&#10095;</button>
+      </div>
+
+      <a class="portfolio-instagram" href="https://www.instagram.com/bymarcelacorrea/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 1.9a3.9 3.9 0 0 0-3.9 3.9v8.4a3.9 3.9 0 0 0 3.9 3.9h8.4a3.9 3.9 0 0 0 3.9-3.9V7.8a3.9 3.9 0 0 0-3.9-3.9H7.8Zm8.9 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z" />
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
