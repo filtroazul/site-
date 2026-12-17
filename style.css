@@ -259,7 +259,7 @@ img {
   margin: 0.35rem 0 0.65rem;
   line-height: 1.05;
   font-size: clamp(2.6rem, 5.1vw, 4.25rem);
-  max-width: 11ch;
+  max-width: 17ch;
 }
 
 .typed-line {
@@ -938,5 +938,84 @@ img {
 
   .hero-photo-wrap::before {
     inset: 0.6rem;
+  }
+}
+
+/* =========================
+   VÍDEO NO CARD (Quebra-cabeças)
+   ========================= */
+.project-video {
+  width: 100%;
+  height: 180px;
+  background: rgba(10, 8, 10, 0.88);
+}
+
+.project-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* =========================
+   RODAPÉ / CONTATO
+   ========================= */
+.site-footer {
+  text-align: center;
+  padding: 2.4rem 1.2rem 3rem;
+  border-top: 1px solid rgba(210, 138, 107, 0.22);
+}
+
+.site-footer .kicker {
+  margin: 0 0 0.7rem;
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  font-size: 1.05rem;
+}
+
+.contact-list a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(210, 138, 107, 0.45);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-list a:hover,
+.contact-list a:focus-visible {
+  color: #fff;
+  border-color: var(--copper);
+}
+
+.contact-dot {
+  color: var(--copper);
+}
+
+@media (max-width: 480px) {
+  .contact-dot {
+    display: none;
+  }
+
+  .contact-list {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-contato {
+    display: none;
+  }
+}
+
+/* nome completo ocupa duas linhas: afasta o título do menu no celular */
+@media (max-width: 640px) {
+  .hero.section-height {
+    padding-top: 7.4rem;
   }
 }

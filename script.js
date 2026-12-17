@@ -6,9 +6,10 @@ window.addEventListener('load', () => {
 
 const roles = [
   'Publicitária',
-  'Premiada na Expocom Sudeste',
-  'Estrategista de Texto',
-  'Premiada na Ecosmostra'
+  'Planejamento Estratégico',
+  'Bicampeã da Expocom Sudeste',
+  'Branding e Posicionamento',
+  'Campeã da Ecosmostra 2026'
 ];
 
 const typedText = document.getElementById('typed-text');
@@ -66,12 +67,25 @@ splitNodes.forEach((node) => {
   const original = node.textContent;
   node.textContent = '';
 
-  [...original].forEach((char, index) => {
-    const span = document.createElement('span');
-    span.className = 'char';
-    span.style.setProperty('--i', index);
-    span.textContent = char === ' ' ? '\u00A0' : char;
-    node.appendChild(span);
+  // agrupa as letras por palavra para o t\u00EDtulo nunca quebrar no meio de um nome
+  let index = 0;
+  original.split(' ').forEach((word, wordIndex, words) => {
+    const wordSpan = document.createElement('span');
+    wordSpan.className = 'word';
+    wordSpan.style.whiteSpace = 'nowrap';
+    wordSpan.style.display = 'inline-block';
+    [...word].forEach((char) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.style.setProperty('--i', index++);
+      span.textContent = char;
+      wordSpan.appendChild(span);
+    });
+    node.appendChild(wordSpan);
+    if (wordIndex < words.length - 1) {
+      node.appendChild(document.createTextNode(' '));
+      index++;
+    }
   });
 });
 
